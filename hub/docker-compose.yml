@@ -1,0 +1,20 @@
+# The app plus a Cloudflare Tunnel. No port is published on the host; only cloudflared can reach the app.
+services:
+  app:
+    build: ../app
+    user: "${APP_UID:-1000}"   # owner of secrets/ on the host
+    restart: unless-stopped
+    environment:
+      CF_TEAM: ${CF_TEAM}
+      CF_AUD: ${CF_AUD}
+    volumes:
+      - ./secrets/ssh_key:/run/secrets/ssh_key:ro
+      - ./secrets/servers.json:/config/servers.json:ro
+
+  # The hostname is set in the Zero Trust dashboard. Put a Cloudflare Access policy on it first.
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}

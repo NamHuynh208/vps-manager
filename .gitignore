@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.key
+hub/secrets/
+servers.dev.json
+.impeccable/
+.claude/
+memory/
