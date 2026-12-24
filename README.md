@@ -1,5 +1,7 @@
 # VPS manager
 
+[![CI](https://github.com/NamHuynh208/vps-manager/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NamHuynh208/vps-manager/actions/workflows/ci.yml)
+
 One web page to look after all my servers: CPU, memory and disk at a glance, Docker containers and systemd services with their logs, and an SSH terminal with file transfer. It works on a phone too.
 
 **Live demo:** https://ssh.namprojects.site/demo/ (made-up servers and a simulated terminal, no account needed)
